@@ -60,6 +60,7 @@ class GetOrder200ResponseShippingRule implements ModelInterface, ArrayAccess, \J
     protected static $openAPITypes = [
         'id' => 'string',
         'name' => 'string',
+        'internal_name' => 'string',
         'carrier_id' => 'string',
         'product_id' => 'string',
         'services' => 'string[]',
@@ -82,6 +83,7 @@ class GetOrder200ResponseShippingRule implements ModelInterface, ArrayAccess, \J
     protected static $openAPIFormats = [
         'id' => null,
         'name' => null,
+        'internal_name' => null,
         'carrier_id' => null,
         'product_id' => null,
         'services' => null,
@@ -102,6 +104,7 @@ class GetOrder200ResponseShippingRule implements ModelInterface, ArrayAccess, \J
     protected static array $openAPINullables = [
         'id' => false,
         'name' => false,
+        'internal_name' => true,
         'carrier_id' => false,
         'product_id' => false,
         'services' => false,
@@ -202,6 +205,7 @@ class GetOrder200ResponseShippingRule implements ModelInterface, ArrayAccess, \J
     protected static $attributeMap = [
         'id' => 'id',
         'name' => 'name',
+        'internal_name' => 'internalName',
         'carrier_id' => 'carrierId',
         'product_id' => 'productId',
         'services' => 'services',
@@ -222,6 +226,7 @@ class GetOrder200ResponseShippingRule implements ModelInterface, ArrayAccess, \J
     protected static $setters = [
         'id' => 'setId',
         'name' => 'setName',
+        'internal_name' => 'setInternalName',
         'carrier_id' => 'setCarrierId',
         'product_id' => 'setProductId',
         'services' => 'setServices',
@@ -242,6 +247,7 @@ class GetOrder200ResponseShippingRule implements ModelInterface, ArrayAccess, \J
     protected static $getters = [
         'id' => 'getId',
         'name' => 'getName',
+        'internal_name' => 'getInternalName',
         'carrier_id' => 'getCarrierId',
         'product_id' => 'getProductId',
         'services' => 'getServices',
@@ -313,6 +319,7 @@ class GetOrder200ResponseShippingRule implements ModelInterface, ArrayAccess, \J
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('internal_name', $data ?? [], null);
         $this->setIfExists('carrier_id', $data ?? [], null);
         $this->setIfExists('product_id', $data ?? [], null);
         $this->setIfExists('services', $data ?? [], null);
@@ -435,6 +442,40 @@ class GetOrder200ResponseShippingRule implements ModelInterface, ArrayAccess, \J
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets internal_name
+     *
+     * @return string|null
+     */
+    public function getInternalName()
+    {
+        return $this->container['internal_name'];
+    }
+
+    /**
+     * Sets internal_name
+     *
+     * @param string|null $internal_name The rule's internal name, shown to your team instead of its checkout name.
+     *
+     * @return self
+     */
+    public function setInternalName($internal_name)
+    {
+        if (is_null($internal_name)) {
+            array_push($this->openAPINullablesSetToNull, 'internal_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('internal_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['internal_name'] = $internal_name;
 
         return $this;
     }

@@ -63,8 +63,12 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
         'type' => 'string',
         'carrier_settings' => '\Zippendo\Sdk\Model\ListShipments200ResponseDataInnerCarrierSettings',
         'status' => 'string',
+        'tracking_status' => 'string',
         'brand_id' => 'string',
         'address' => '\Zippendo\Sdk\Model\ListShipments200ResponseDataInnerAddress',
+        'origin' => '\Zippendo\Sdk\Model\ListShipments200ResponseDataInnerOrigin',
+        'destination' => '\Zippendo\Sdk\Model\ListShipments200ResponseDataInnerDestination',
+        'shipping_rule' => '\Zippendo\Sdk\Model\ListShipments200ResponseDataInnerShippingRule',
         'created_at' => 'string',
         'updated_at' => 'string'
     ];
@@ -82,8 +86,12 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
         'type' => null,
         'carrier_settings' => null,
         'status' => null,
+        'tracking_status' => null,
         'brand_id' => null,
         'address' => null,
+        'origin' => null,
+        'destination' => null,
+        'shipping_rule' => null,
         'created_at' => null,
         'updated_at' => null
     ];
@@ -99,8 +107,12 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
         'type' => false,
         'carrier_settings' => false,
         'status' => false,
+        'tracking_status' => false,
         'brand_id' => true,
         'address' => true,
+        'origin' => true,
+        'destination' => true,
+        'shipping_rule' => true,
         'created_at' => false,
         'updated_at' => false
     ];
@@ -196,8 +208,12 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
         'type' => 'type',
         'carrier_settings' => 'carrierSettings',
         'status' => 'status',
+        'tracking_status' => 'trackingStatus',
         'brand_id' => 'brandId',
         'address' => 'address',
+        'origin' => 'origin',
+        'destination' => 'destination',
+        'shipping_rule' => 'shippingRule',
         'created_at' => 'createdAt',
         'updated_at' => 'updatedAt'
     ];
@@ -213,8 +229,12 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
         'type' => 'setType',
         'carrier_settings' => 'setCarrierSettings',
         'status' => 'setStatus',
+        'tracking_status' => 'setTrackingStatus',
         'brand_id' => 'setBrandId',
         'address' => 'setAddress',
+        'origin' => 'setOrigin',
+        'destination' => 'setDestination',
+        'shipping_rule' => 'setShippingRule',
         'created_at' => 'setCreatedAt',
         'updated_at' => 'setUpdatedAt'
     ];
@@ -230,8 +250,12 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
         'type' => 'getType',
         'carrier_settings' => 'getCarrierSettings',
         'status' => 'getStatus',
+        'tracking_status' => 'getTrackingStatus',
         'brand_id' => 'getBrandId',
         'address' => 'getAddress',
+        'origin' => 'getOrigin',
+        'destination' => 'getDestination',
+        'shipping_rule' => 'getShippingRule',
         'created_at' => 'getCreatedAt',
         'updated_at' => 'getUpdatedAt'
     ];
@@ -287,6 +311,15 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
     public const STATUS_ERROR = 'error';
     public const STATUS_CANCELLED = 'cancelled';
     public const STATUS_ON_HOLD = 'on_hold';
+    public const TRACKING_STATUS_CREATED = 'created';
+    public const TRACKING_STATUS_AWAITING_PICKUP = 'awaiting_pickup';
+    public const TRACKING_STATUS_PICKED_UP = 'picked_up';
+    public const TRACKING_STATUS_IN_TRANSIT = 'in_transit';
+    public const TRACKING_STATUS_OUT_FOR_DELIVERY = 'out_for_delivery';
+    public const TRACKING_STATUS_READY_FOR_PICKUP = 'ready_for_pickup';
+    public const TRACKING_STATUS_DELIVERED = 'delivered';
+    public const TRACKING_STATUS_RETURNED = 'returned';
+    public const TRACKING_STATUS_EXCEPTION = 'exception';
 
     /**
      * Gets allowable values of the enum
@@ -321,6 +354,26 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
     }
 
     /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTrackingStatusAllowableValues()
+    {
+        return [
+            self::TRACKING_STATUS_CREATED,
+            self::TRACKING_STATUS_AWAITING_PICKUP,
+            self::TRACKING_STATUS_PICKED_UP,
+            self::TRACKING_STATUS_IN_TRANSIT,
+            self::TRACKING_STATUS_OUT_FOR_DELIVERY,
+            self::TRACKING_STATUS_READY_FOR_PICKUP,
+            self::TRACKING_STATUS_DELIVERED,
+            self::TRACKING_STATUS_RETURNED,
+            self::TRACKING_STATUS_EXCEPTION,
+        ];
+    }
+
+    /**
      * Associative array for storing property values
      *
      * @var mixed[]
@@ -340,8 +393,12 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('carrier_settings', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('tracking_status', $data ?? [], null);
         $this->setIfExists('brand_id', $data ?? [], null);
         $this->setIfExists('address', $data ?? [], null);
+        $this->setIfExists('origin', $data ?? [], null);
+        $this->setIfExists('destination', $data ?? [], null);
+        $this->setIfExists('shipping_rule', $data ?? [], null);
         $this->setIfExists('created_at', $data ?? [], null);
         $this->setIfExists('updated_at', $data ?? [], null);
     }
@@ -406,8 +463,26 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
             );
         }
 
+        $allowedValues = $this->getTrackingStatusAllowableValues();
+        if (!is_null($this->container['tracking_status']) && !in_array($this->container['tracking_status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'tracking_status', must be one of '%s'",
+                $this->container['tracking_status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
         if ($this->container['brand_id'] === null && !$this->isNullableSetToNull('brand_id')) {
             $invalidProperties[] = "'brand_id' is required";
+        }
+        if ($this->container['origin'] === null && !$this->isNullableSetToNull('origin')) {
+            $invalidProperties[] = "'origin' is required";
+        }
+        if ($this->container['destination'] === null && !$this->isNullableSetToNull('destination')) {
+            $invalidProperties[] = "'destination' is required";
+        }
+        if ($this->container['shipping_rule'] === null && !$this->isNullableSetToNull('shipping_rule')) {
+            $invalidProperties[] = "'shipping_rule' is required";
         }
         if ($this->container['created_at'] === null) {
             $invalidProperties[] = "'created_at' can't be null";
@@ -586,6 +661,43 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
     }
 
     /**
+     * Gets tracking_status
+     *
+     * @return string|null
+     */
+    public function getTrackingStatus()
+    {
+        return $this->container['tracking_status'];
+    }
+
+    /**
+     * Sets tracking_status
+     *
+     * @param string|null $tracking_status The latest tracking status the carrier reported. Left out until the carrier reports one.
+     *
+     * @return self
+     */
+    public function setTrackingStatus($tracking_status)
+    {
+        if (is_null($tracking_status)) {
+            throw new \InvalidArgumentException('non-nullable tracking_status cannot be null');
+        }
+        $allowedValues = $this->getTrackingStatusAllowableValues();
+        if (!in_array($tracking_status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'tracking_status', must be one of '%s'",
+                    $tracking_status,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['tracking_status'] = $tracking_status;
+
+        return $this;
+    }
+
+    /**
      * Gets brand_id
      *
      * @return string|null
@@ -649,6 +761,108 @@ class ListShipments200ResponseDataInner implements ModelInterface, ArrayAccess, 
             }
         }
         $this->container['address'] = $address;
+
+        return $this;
+    }
+
+    /**
+     * Gets origin
+     *
+     * @return \Zippendo\Sdk\Model\ListShipments200ResponseDataInnerOrigin|null
+     */
+    public function getOrigin()
+    {
+        return $this->container['origin'];
+    }
+
+    /**
+     * Sets origin
+     *
+     * @param \Zippendo\Sdk\Model\ListShipments200ResponseDataInnerOrigin|null $origin origin
+     *
+     * @return self
+     */
+    public function setOrigin($origin)
+    {
+        if (is_null($origin)) {
+            array_push($this->openAPINullablesSetToNull, 'origin');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('origin', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['origin'] = $origin;
+
+        return $this;
+    }
+
+    /**
+     * Gets destination
+     *
+     * @return \Zippendo\Sdk\Model\ListShipments200ResponseDataInnerDestination|null
+     */
+    public function getDestination()
+    {
+        return $this->container['destination'];
+    }
+
+    /**
+     * Sets destination
+     *
+     * @param \Zippendo\Sdk\Model\ListShipments200ResponseDataInnerDestination|null $destination destination
+     *
+     * @return self
+     */
+    public function setDestination($destination)
+    {
+        if (is_null($destination)) {
+            array_push($this->openAPINullablesSetToNull, 'destination');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('destination', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['destination'] = $destination;
+
+        return $this;
+    }
+
+    /**
+     * Gets shipping_rule
+     *
+     * @return \Zippendo\Sdk\Model\ListShipments200ResponseDataInnerShippingRule|null
+     */
+    public function getShippingRule()
+    {
+        return $this->container['shipping_rule'];
+    }
+
+    /**
+     * Sets shipping_rule
+     *
+     * @param \Zippendo\Sdk\Model\ListShipments200ResponseDataInnerShippingRule|null $shipping_rule shipping_rule
+     *
+     * @return self
+     */
+    public function setShippingRule($shipping_rule)
+    {
+        if (is_null($shipping_rule)) {
+            array_push($this->openAPINullablesSetToNull, 'shipping_rule');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('shipping_rule', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['shipping_rule'] = $shipping_rule;
 
         return $this;
     }

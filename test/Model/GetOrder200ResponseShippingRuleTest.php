@@ -99,6 +99,15 @@ class GetOrder200ResponseShippingRuleTest extends TestCase
     }
 
     /**
+     * Test attribute "internal_name"
+     */
+    public function testPropertyInternalName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "carrier_id"
      */
     public function testPropertyCarrierId()

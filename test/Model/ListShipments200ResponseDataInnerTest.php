@@ -126,6 +126,15 @@ class ListShipments200ResponseDataInnerTest extends TestCase
     }
 
     /**
+     * Test attribute "tracking_status"
+     */
+    public function testPropertyTrackingStatus()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "brand_id"
      */
     public function testPropertyBrandId()
@@ -138,6 +147,33 @@ class ListShipments200ResponseDataInnerTest extends TestCase
      * Test attribute "address"
      */
     public function testPropertyAddress()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "origin"
+     */
+    public function testPropertyOrigin()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "destination"
+     */
+    public function testPropertyDestination()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "shipping_rule"
+     */
+    public function testPropertyShippingRule()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

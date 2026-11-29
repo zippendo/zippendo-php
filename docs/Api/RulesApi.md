@@ -232,7 +232,7 @@ $limit = 20; // int | Items per page (max 100)
 $brand_id = brnd_8f3kd92ld0; // string | Filter by brand. Pass a brand ID, or \"none\" for records not assigned to any brand.
 $brand_scope = own; // string | How the brand context narrows this list: \"own\" returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \"shared\" returns only unassigned organization-wide rows, \"both\" (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \"shared\" returns no rows, since those records are never visible organization-wide from within a brand context.
 $carrier_id = carr_01HZX9K2QF; // string | Filter by carrier.
-$search = Home delivery; // string | Search by rule name.
+$search = Home delivery; // string | Search by rule name or internal name.
 
 try {
     $result = $apiInstance->listShippingRules($org_id, $page, $limit, $brand_id, $brand_scope, $carrier_id, $search);
@@ -252,7 +252,7 @@ try {
 | **brand_id** | **string**| Filter by brand. Pass a brand ID, or \&quot;none\&quot; for records not assigned to any brand. | [optional] |
 | **brand_scope** | **string**| How the brand context narrows this list: \&quot;own\&quot; returns only rows assigned to the current brand (requires a brand session, a brand-bound token, or the X-Zippendo-Brand header), \&quot;shared\&quot; returns only unassigned organization-wide rows, \&quot;both\&quot; (default) returns both. The X-Zippendo-Brand-Scope header supplies a default when the parameter is omitted. For strictly brand-owned records (orders, shipments), a brand-scoped request combined with \&quot;shared\&quot; returns no rows, since those records are never visible organization-wide from within a brand context. | [optional] |
 | **carrier_id** | **string**| Filter by carrier. | [optional] |
-| **search** | **string**| Search by rule name. | [optional] |
+| **search** | **string**| Search by rule name or internal name. | [optional] |
 
 ### Return type
 

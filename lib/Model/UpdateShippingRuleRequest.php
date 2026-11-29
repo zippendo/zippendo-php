@@ -59,6 +59,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $openAPITypes = [
         'name' => 'string',
+        'internal_name' => 'string',
         'description' => 'string',
         'translations' => 'array<string,\Zippendo\Sdk\Model\CreateShippingRuleRequestTranslationsValue>',
         'direction' => 'string',
@@ -75,6 +76,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
         'min_order_value' => 'float',
         'max_order_value' => 'float',
         'conditions' => '\Zippendo\Sdk\Model\CreateShippingRuleRequestConditionsInner[]',
+        'availability' => '\Zippendo\Sdk\Model\CreateShippingRuleRequestAvailabilityInner[]',
         'generate_proforma_invoice' => 'bool',
         'generate_commercial_invoice' => 'bool',
         'generate_packing_list' => 'bool',
@@ -97,6 +99,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $openAPIFormats = [
         'name' => null,
+        'internal_name' => null,
         'description' => null,
         'translations' => null,
         'direction' => null,
@@ -113,6 +116,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
         'min_order_value' => null,
         'max_order_value' => null,
         'conditions' => null,
+        'availability' => null,
         'generate_proforma_invoice' => null,
         'generate_commercial_invoice' => null,
         'generate_packing_list' => null,
@@ -133,6 +137,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static array $openAPINullables = [
         'name' => false,
+        'internal_name' => true,
         'description' => false,
         'translations' => false,
         'direction' => false,
@@ -149,6 +154,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
         'min_order_value' => true,
         'max_order_value' => true,
         'conditions' => false,
+        'availability' => false,
         'generate_proforma_invoice' => false,
         'generate_commercial_invoice' => false,
         'generate_packing_list' => false,
@@ -249,6 +255,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $attributeMap = [
         'name' => 'name',
+        'internal_name' => 'internalName',
         'description' => 'description',
         'translations' => 'translations',
         'direction' => 'direction',
@@ -265,6 +272,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
         'min_order_value' => 'minOrderValue',
         'max_order_value' => 'maxOrderValue',
         'conditions' => 'conditions',
+        'availability' => 'availability',
         'generate_proforma_invoice' => 'generateProformaInvoice',
         'generate_commercial_invoice' => 'generateCommercialInvoice',
         'generate_packing_list' => 'generatePackingList',
@@ -285,6 +293,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $setters = [
         'name' => 'setName',
+        'internal_name' => 'setInternalName',
         'description' => 'setDescription',
         'translations' => 'setTranslations',
         'direction' => 'setDirection',
@@ -301,6 +310,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
         'min_order_value' => 'setMinOrderValue',
         'max_order_value' => 'setMaxOrderValue',
         'conditions' => 'setConditions',
+        'availability' => 'setAvailability',
         'generate_proforma_invoice' => 'setGenerateProformaInvoice',
         'generate_commercial_invoice' => 'setGenerateCommercialInvoice',
         'generate_packing_list' => 'setGeneratePackingList',
@@ -321,6 +331,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
      */
     protected static $getters = [
         'name' => 'getName',
+        'internal_name' => 'getInternalName',
         'description' => 'getDescription',
         'translations' => 'getTranslations',
         'direction' => 'getDirection',
@@ -337,6 +348,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
         'min_order_value' => 'getMinOrderValue',
         'max_order_value' => 'getMaxOrderValue',
         'conditions' => 'getConditions',
+        'availability' => 'getAvailability',
         'generate_proforma_invoice' => 'getGenerateProformaInvoice',
         'generate_commercial_invoice' => 'getGenerateCommercialInvoice',
         'generate_packing_list' => 'getGeneratePackingList',
@@ -438,6 +450,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
     public function __construct(?array $data = null)
     {
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('internal_name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('translations', $data ?? [], null);
         $this->setIfExists('direction', $data ?? [], null);
@@ -454,6 +467,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('min_order_value', $data ?? [], null);
         $this->setIfExists('max_order_value', $data ?? [], null);
         $this->setIfExists('conditions', $data ?? [], null);
+        $this->setIfExists('availability', $data ?? [], null);
         $this->setIfExists('generate_proforma_invoice', $data ?? [], null);
         $this->setIfExists('generate_commercial_invoice', $data ?? [], null);
         $this->setIfExists('generate_packing_list', $data ?? [], null);
@@ -498,6 +512,10 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
+        if (!is_null($this->container['internal_name']) && (mb_strlen($this->container['internal_name']) > 120)) {
+            $invalidProperties[] = "invalid value for 'internal_name', the character length must be smaller than or equal to 120.";
+        }
+
         $allowedValues = $this->getDirectionAllowableValues();
         if (!is_null($this->container['direction']) && !in_array($this->container['direction'], $allowedValues, true)) {
             $invalidProperties[] = sprintf(
@@ -521,6 +539,10 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
 
         if (!is_null($this->container['max_order_value']) && ($this->container['max_order_value'] < 0)) {
             $invalidProperties[] = "invalid value for 'max_order_value', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['availability']) && (count($this->container['availability']) > 20)) {
+            $invalidProperties[] = "invalid value for 'availability', number of items must be less than or equal to 20.";
         }
 
         $allowedValues = $this->getAutoPrintTriggerAllowableValues();
@@ -579,6 +601,44 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
         }
 
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets internal_name
+     *
+     * @return string|null
+     */
+    public function getInternalName()
+    {
+        return $this->container['internal_name'];
+    }
+
+    /**
+     * Sets internal_name
+     *
+     * @param string|null $internal_name Your own label for the rule in lists and pickers; blank clears it. Checkout shows `name`, never this.
+     *
+     * @return self
+     */
+    public function setInternalName($internal_name)
+    {
+        if (is_null($internal_name)) {
+            array_push($this->openAPINullablesSetToNull, 'internal_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('internal_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        if (!is_null($internal_name) && (mb_strlen($internal_name) > 120)) {
+            throw new \InvalidArgumentException('invalid length for $internal_name when calling UpdateShippingRuleRequest., must be smaller than or equal to 120.');
+        }
+
+        $this->container['internal_name'] = $internal_name;
 
         return $this;
     }
@@ -1055,7 +1115,7 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets conditions
      *
-     * @param \Zippendo\Sdk\Model\CreateShippingRuleRequestConditionsInner[]|null $conditions Rule conditions (weight/price/quantity)
+     * @param \Zippendo\Sdk\Model\CreateShippingRuleRequestConditionsInner[]|null $conditions Price tiers; the cheapest tier the cart meets prices the rate
      *
      * @return self
      */
@@ -1065,6 +1125,36 @@ class UpdateShippingRuleRequest implements ModelInterface, ArrayAccess, \JsonSer
             throw new \InvalidArgumentException('non-nullable conditions cannot be null');
         }
         $this->container['conditions'] = $conditions;
+
+        return $this;
+    }
+
+    /**
+     * Gets availability
+     *
+     * @return \Zippendo\Sdk\Model\CreateShippingRuleRequestAvailabilityInner[]|null
+     */
+    public function getAvailability()
+    {
+        return $this->container['availability'];
+    }
+
+    /**
+     * Sets availability
+     *
+     * @param \Zippendo\Sdk\Model\CreateShippingRuleRequestAvailabilityInner[]|null $availability Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+     *
+     * @return self
+     */
+    public function setAvailability($availability)
+    {
+        if (is_null($availability)) {
+            throw new \InvalidArgumentException('non-nullable availability cannot be null');
+        }
+        if ((count($availability) > 20)) {
+            throw new \InvalidArgumentException('invalid value for $availability when calling UpdateShippingRuleRequest., number of items must be less than or equal to 20.');
+        }
+        $this->container['availability'] = $availability;
 
         return $this;
     }

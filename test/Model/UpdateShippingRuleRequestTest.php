@@ -90,6 +90,15 @@ class UpdateShippingRuleRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "internal_name"
+     */
+    public function testPropertyInternalName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "description"
      */
     public function testPropertyDescription()
@@ -228,6 +237,15 @@ class UpdateShippingRuleRequestTest extends TestCase
      * Test attribute "conditions"
      */
     public function testPropertyConditions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "availability"
+     */
+    public function testPropertyAvailability()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

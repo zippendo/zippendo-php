@@ -64,7 +64,10 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
         'grams' => 'float',
         'price' => 'float',
         'product_id' => 'string',
-        'variant_id' => 'string'
+        'variant_id' => 'string',
+        'length_cm' => 'float',
+        'width_cm' => 'float',
+        'height_cm' => 'float'
     ];
 
     /**
@@ -81,7 +84,10 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
         'grams' => null,
         'price' => null,
         'product_id' => null,
-        'variant_id' => null
+        'variant_id' => null,
+        'length_cm' => null,
+        'width_cm' => null,
+        'height_cm' => null
     ];
 
     /**
@@ -96,7 +102,10 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
         'grams' => false,
         'price' => false,
         'product_id' => true,
-        'variant_id' => true
+        'variant_id' => true,
+        'length_cm' => false,
+        'width_cm' => false,
+        'height_cm' => false
     ];
 
     /**
@@ -191,7 +200,10 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
         'grams' => 'grams',
         'price' => 'price',
         'product_id' => 'productId',
-        'variant_id' => 'variantId'
+        'variant_id' => 'variantId',
+        'length_cm' => 'lengthCm',
+        'width_cm' => 'widthCm',
+        'height_cm' => 'heightCm'
     ];
 
     /**
@@ -206,7 +218,10 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
         'grams' => 'setGrams',
         'price' => 'setPrice',
         'product_id' => 'setProductId',
-        'variant_id' => 'setVariantId'
+        'variant_id' => 'setVariantId',
+        'length_cm' => 'setLengthCm',
+        'width_cm' => 'setWidthCm',
+        'height_cm' => 'setHeightCm'
     ];
 
     /**
@@ -221,7 +236,10 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
         'grams' => 'getGrams',
         'price' => 'getPrice',
         'product_id' => 'getProductId',
-        'variant_id' => 'getVariantId'
+        'variant_id' => 'getVariantId',
+        'length_cm' => 'getLengthCm',
+        'width_cm' => 'getWidthCm',
+        'height_cm' => 'getHeightCm'
     ];
 
     /**
@@ -288,6 +306,9 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
         $this->setIfExists('price', $data ?? [], null);
         $this->setIfExists('product_id', $data ?? [], null);
         $this->setIfExists('variant_id', $data ?? [], null);
+        $this->setIfExists('length_cm', $data ?? [], null);
+        $this->setIfExists('width_cm', $data ?? [], null);
+        $this->setIfExists('height_cm', $data ?? [], null);
     }
 
     /**
@@ -343,6 +364,18 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
         }
         if (($this->container['price'] < 0)) {
             $invalidProperties[] = "invalid value for 'price', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['length_cm']) && ($this->container['length_cm'] < 0)) {
+            $invalidProperties[] = "invalid value for 'length_cm', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['width_cm']) && ($this->container['width_cm'] < 0)) {
+            $invalidProperties[] = "invalid value for 'width_cm', must be bigger than or equal to 0.";
+        }
+
+        if (!is_null($this->container['height_cm']) && ($this->container['height_cm'] < 0)) {
+            $invalidProperties[] = "invalid value for 'height_cm', must be bigger than or equal to 0.";
         }
 
         return $invalidProperties;
@@ -581,6 +614,99 @@ class CreateShippingQuoteRequestItemsInner implements ModelInterface, ArrayAcces
             }
         }
         $this->container['variant_id'] = $variant_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets length_cm
+     *
+     * @return float|null
+     */
+    public function getLengthCm()
+    {
+        return $this->container['length_cm'];
+    }
+
+    /**
+     * Sets length_cm
+     *
+     * @param float|null $length_cm Per-unit length in centimetres. 0 means unknown.
+     *
+     * @return self
+     */
+    public function setLengthCm($length_cm)
+    {
+        if (is_null($length_cm)) {
+            throw new \InvalidArgumentException('non-nullable length_cm cannot be null');
+        }
+        if (($length_cm < 0)) {
+            throw new \InvalidArgumentException('invalid value for $length_cm when calling CreateShippingQuoteRequestItemsInner., must be bigger than or equal to 0.');
+        }
+
+        $this->container['length_cm'] = $length_cm;
+
+        return $this;
+    }
+
+    /**
+     * Gets width_cm
+     *
+     * @return float|null
+     */
+    public function getWidthCm()
+    {
+        return $this->container['width_cm'];
+    }
+
+    /**
+     * Sets width_cm
+     *
+     * @param float|null $width_cm Per-unit width in centimetres. 0 means unknown.
+     *
+     * @return self
+     */
+    public function setWidthCm($width_cm)
+    {
+        if (is_null($width_cm)) {
+            throw new \InvalidArgumentException('non-nullable width_cm cannot be null');
+        }
+        if (($width_cm < 0)) {
+            throw new \InvalidArgumentException('invalid value for $width_cm when calling CreateShippingQuoteRequestItemsInner., must be bigger than or equal to 0.');
+        }
+
+        $this->container['width_cm'] = $width_cm;
+
+        return $this;
+    }
+
+    /**
+     * Gets height_cm
+     *
+     * @return float|null
+     */
+    public function getHeightCm()
+    {
+        return $this->container['height_cm'];
+    }
+
+    /**
+     * Sets height_cm
+     *
+     * @param float|null $height_cm Per-unit height in centimetres. 0 means unknown.
+     *
+     * @return self
+     */
+    public function setHeightCm($height_cm)
+    {
+        if (is_null($height_cm)) {
+            throw new \InvalidArgumentException('non-nullable height_cm cannot be null');
+        }
+        if (($height_cm < 0)) {
+            throw new \InvalidArgumentException('invalid value for $height_cm when calling CreateShippingQuoteRequestItemsInner., must be bigger than or equal to 0.');
+        }
+
+        $this->container['height_cm'] = $height_cm;
 
         return $this;
     }

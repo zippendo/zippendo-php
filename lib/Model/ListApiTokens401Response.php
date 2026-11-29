@@ -321,6 +321,7 @@ class ListApiTokens401Response implements ModelInterface, ArrayAccess, \JsonSeri
     public const CODE_SHIPMENT_NOT_READY_TO_SHIP = 'SHIPMENT_NOT_READY_TO_SHIP';
     public const CODE_SCAN_PRINTER_NOT_SET = 'SCAN_PRINTER_NOT_SET';
     public const CODE_SHIPMENT_SERVICE_POINT_REQUIRED = 'SHIPMENT_SERVICE_POINT_REQUIRED';
+    public const CODE_SHIPMENT_ADDRESS_INCOMPLETE = 'SHIPMENT_ADDRESS_INCOMPLETE';
     public const CODE_SHIPMENT_SEND_NOT_ATTEMPTED = 'SHIPMENT_SEND_NOT_ATTEMPTED';
     public const CODE_PARCEL_NOT_FOUND = 'PARCEL_NOT_FOUND';
     public const CODE_PARCEL_INVALID_SPLIT = 'PARCEL_INVALID_SPLIT';
@@ -538,6 +539,7 @@ class ListApiTokens401Response implements ModelInterface, ArrayAccess, \JsonSeri
             self::CODE_SHIPMENT_NOT_READY_TO_SHIP,
             self::CODE_SCAN_PRINTER_NOT_SET,
             self::CODE_SHIPMENT_SERVICE_POINT_REQUIRED,
+            self::CODE_SHIPMENT_ADDRESS_INCOMPLETE,
             self::CODE_SHIPMENT_SEND_NOT_ATTEMPTED,
             self::CODE_PARCEL_NOT_FOUND,
             self::CODE_PARCEL_INVALID_SPLIT,

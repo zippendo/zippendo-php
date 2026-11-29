@@ -59,7 +59,8 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
      */
     protected static $openAPITypes = [
         'id' => 'string',
-        'name' => 'string'
+        'name' => 'string',
+        'internal_name' => 'string'
     ];
 
     /**
@@ -71,7 +72,8 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
      */
     protected static $openAPIFormats = [
         'id' => null,
-        'name' => null
+        'name' => null,
+        'internal_name' => null
     ];
 
     /**
@@ -81,7 +83,8 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
      */
     protected static array $openAPINullables = [
         'id' => false,
-        'name' => false
+        'name' => false,
+        'internal_name' => true
     ];
 
     /**
@@ -171,7 +174,8 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
      */
     protected static $attributeMap = [
         'id' => 'id',
-        'name' => 'name'
+        'name' => 'name',
+        'internal_name' => 'internalName'
     ];
 
     /**
@@ -181,7 +185,8 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
      */
     protected static $setters = [
         'id' => 'setId',
-        'name' => 'setName'
+        'name' => 'setName',
+        'internal_name' => 'setInternalName'
     ];
 
     /**
@@ -191,7 +196,8 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
      */
     protected static $getters = [
         'id' => 'getId',
-        'name' => 'getName'
+        'name' => 'getName',
+        'internal_name' => 'getInternalName'
     ];
 
     /**
@@ -253,6 +259,7 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('internal_name', $data ?? [], null);
     }
 
     /**
@@ -287,6 +294,9 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
         }
         if ($this->container['name'] === null) {
             $invalidProperties[] = "'name' can't be null";
+        }
+        if ($this->container['internal_name'] === null && !$this->isNullableSetToNull('internal_name')) {
+            $invalidProperties[] = "'internal_name' is required";
         }
         return $invalidProperties;
     }
@@ -353,6 +363,40 @@ class ListShippingRules200ResponseDataInnerReturnShippingRule implements ModelIn
             throw new \InvalidArgumentException('non-nullable name cannot be null');
         }
         $this->container['name'] = $name;
+
+        return $this;
+    }
+
+    /**
+     * Gets internal_name
+     *
+     * @return string|null
+     */
+    public function getInternalName()
+    {
+        return $this->container['internal_name'];
+    }
+
+    /**
+     * Sets internal_name
+     *
+     * @param string|null $internal_name Return shipping rule's internal name
+     *
+     * @return self
+     */
+    public function setInternalName($internal_name)
+    {
+        if (is_null($internal_name)) {
+            array_push($this->openAPINullablesSetToNull, 'internal_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('internal_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['internal_name'] = $internal_name;
 
         return $this;
     }

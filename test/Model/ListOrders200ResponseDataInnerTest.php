@@ -162,9 +162,36 @@ class ListOrders200ResponseDataInnerTest extends TestCase
     }
 
     /**
+     * Test attribute "destination"
+     */
+    public function testPropertyDestination()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "shipping_rule"
+     */
+    public function testPropertyShippingRule()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "shipment_count"
      */
     public function testPropertyShipmentCount()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "tracking_status"
+     */
+    public function testPropertyTrackingStatus()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

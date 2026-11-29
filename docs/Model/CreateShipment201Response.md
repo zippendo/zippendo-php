@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **reference** | **string** | Customer-facing shipment reference. |
 **address_id** | **string** | Sender address identifier. | [optional]
 **service_point_id** | **string** | Selected service point ID. | [optional]
-**parties** | [**\Zippendo\Sdk\Model\CreateShipment201ResponsePartiesInner[]**](CreateShipment201ResponsePartiesInner.md) | Parties involved in the shipment (sender, receiver, etc.). |
+**parties** | [**\Zippendo\Sdk\Model\CreateShipment201ResponsePartiesInner[]**](CreateShipment201ResponsePartiesInner.md) | Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in. |
 **type** | **string** | Direction of the shipment relative to the organization. |
 **carrier_settings** | [**\Zippendo\Sdk\Model\ListShipments200ResponseDataInnerCarrierSettings**](ListShipments200ResponseDataInnerCarrierSettings.md) |  |
 **parcels** | [**\Zippendo\Sdk\Model\CreateShipment201ResponseParcelsInner[]**](CreateShipment201ResponseParcelsInner.md) | Parcels included in the shipment. |

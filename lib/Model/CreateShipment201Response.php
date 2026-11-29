@@ -688,7 +688,7 @@ class CreateShipment201Response implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets parties
      *
-     * @param \Zippendo\Sdk\Model\CreateShipment201ResponsePartiesInner[] $parties Parties involved in the shipment (sender, receiver, etc.).
+     * @param \Zippendo\Sdk\Model\CreateShipment201ResponsePartiesInner[] $parties Parties involved in the shipment (sender, receiver, etc.). An address taken from an order can have blank fields; the shipment cannot be sent until they are filled in.
      *
      * @return self
      */

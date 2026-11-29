@@ -6,8 +6,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** | Unique shipping rule identifier |
 **name** | **string** | Shipping rule name |
+**internal_name** | **string** | Your own label for the rule in lists and pickers. Checkout shows &#x60;name&#x60;, never this. |
 **description** | **string** | Optional description |
-**translations** | [**array<string,\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerTranslationsValue>**](ListShippingRules200ResponseDataInnerTranslationsValue.md) | Checkout name and description per language |
+**translations** | [**array<string,\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerTranslationsValue>**](ListShippingRules200ResponseDataInnerTranslationsValue.md) | Checkout name and description per language, keyed by ISO 639-1 language code |
 **direction** | **string** | Whether this rule is for outbound or inbound (return) shipments | [default to 'outbound']
 **carrier_id** | **string** | Carrier ID |
 **product_id** | **string** | Product ID from carrier |
@@ -21,7 +22,8 @@ Name | Type | Description | Notes
 **max_weight** | **float** | Maximum allowed weight in kg. Orders exceeding this are excluded from the rule. |
 **min_order_value** | **float** | Minimum required order value in currency units. Orders below this are excluded from the rule. |
 **max_order_value** | **float** | Maximum allowed order value in currency units. Orders exceeding this are excluded from the rule. |
-**conditions** | [**\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerConditionsInner[]**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Rule conditions (weight/price/quantity) |
+**conditions** | [**\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerConditionsInner[]**](ListShippingRules200ResponseDataInnerConditionsInner.md) | Price tiers; the cheapest tier the cart meets prices the rate |
+**availability** | [**\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerAvailabilityInner[]**](ListShippingRules200ResponseDataInnerAvailabilityInner.md) | Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits. |
 **generate_proforma_invoice** | **bool** | Generate proforma invoice for shipments | [default to false]
 **generate_commercial_invoice** | **bool** | Generate commercial invoice for international shipments | [default to false]
 **generate_packing_list** | **bool** | Generate a packing slip with parcel and item details | [default to false]

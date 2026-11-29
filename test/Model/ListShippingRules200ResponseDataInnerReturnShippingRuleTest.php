@@ -97,4 +97,13 @@ class ListShippingRules200ResponseDataInnerReturnShippingRuleTest extends TestCa
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "internal_name"
+     */
+    public function testPropertyInternalName()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

@@ -142,4 +142,31 @@ class CreateShippingQuoteRequestItemsInnerTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "length_cm"
+     */
+    public function testPropertyLengthCm()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "width_cm"
+     */
+    public function testPropertyWidthCm()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "height_cm"
+     */
+    public function testPropertyHeightCm()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }

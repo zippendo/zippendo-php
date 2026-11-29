@@ -60,6 +60,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     protected static $openAPITypes = [
         'id' => 'string',
         'name' => 'string',
+        'internal_name' => 'string',
         'description' => 'string',
         'translations' => 'array<string,\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerTranslationsValue>',
         'direction' => 'string',
@@ -76,6 +77,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'min_order_value' => 'float',
         'max_order_value' => 'float',
         'conditions' => '\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerConditionsInner[]',
+        'availability' => '\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerAvailabilityInner[]',
         'generate_proforma_invoice' => 'bool',
         'generate_commercial_invoice' => 'bool',
         'generate_packing_list' => 'bool',
@@ -107,6 +109,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     protected static $openAPIFormats = [
         'id' => null,
         'name' => null,
+        'internal_name' => null,
         'description' => null,
         'translations' => null,
         'direction' => null,
@@ -123,6 +126,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'min_order_value' => null,
         'max_order_value' => null,
         'conditions' => null,
+        'availability' => null,
         'generate_proforma_invoice' => null,
         'generate_commercial_invoice' => null,
         'generate_packing_list' => null,
@@ -152,6 +156,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     protected static array $openAPINullables = [
         'id' => false,
         'name' => false,
+        'internal_name' => true,
         'description' => true,
         'translations' => false,
         'direction' => false,
@@ -168,6 +173,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'min_order_value' => true,
         'max_order_value' => true,
         'conditions' => false,
+        'availability' => false,
         'generate_proforma_invoice' => false,
         'generate_commercial_invoice' => false,
         'generate_packing_list' => false,
@@ -277,6 +283,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     protected static $attributeMap = [
         'id' => 'id',
         'name' => 'name',
+        'internal_name' => 'internalName',
         'description' => 'description',
         'translations' => 'translations',
         'direction' => 'direction',
@@ -293,6 +300,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'min_order_value' => 'minOrderValue',
         'max_order_value' => 'maxOrderValue',
         'conditions' => 'conditions',
+        'availability' => 'availability',
         'generate_proforma_invoice' => 'generateProformaInvoice',
         'generate_commercial_invoice' => 'generateCommercialInvoice',
         'generate_packing_list' => 'generatePackingList',
@@ -322,6 +330,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     protected static $setters = [
         'id' => 'setId',
         'name' => 'setName',
+        'internal_name' => 'setInternalName',
         'description' => 'setDescription',
         'translations' => 'setTranslations',
         'direction' => 'setDirection',
@@ -338,6 +347,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'min_order_value' => 'setMinOrderValue',
         'max_order_value' => 'setMaxOrderValue',
         'conditions' => 'setConditions',
+        'availability' => 'setAvailability',
         'generate_proforma_invoice' => 'setGenerateProformaInvoice',
         'generate_commercial_invoice' => 'setGenerateCommercialInvoice',
         'generate_packing_list' => 'setGeneratePackingList',
@@ -367,6 +377,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     protected static $getters = [
         'id' => 'getId',
         'name' => 'getName',
+        'internal_name' => 'getInternalName',
         'description' => 'getDescription',
         'translations' => 'getTranslations',
         'direction' => 'getDirection',
@@ -383,6 +394,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'min_order_value' => 'getMinOrderValue',
         'max_order_value' => 'getMaxOrderValue',
         'conditions' => 'getConditions',
+        'availability' => 'getAvailability',
         'generate_proforma_invoice' => 'getGenerateProformaInvoice',
         'generate_commercial_invoice' => 'getGenerateCommercialInvoice',
         'generate_packing_list' => 'getGeneratePackingList',
@@ -493,6 +505,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     {
         $this->setIfExists('id', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
+        $this->setIfExists('internal_name', $data ?? [], null);
         $this->setIfExists('description', $data ?? [], null);
         $this->setIfExists('translations', $data ?? [], null);
         $this->setIfExists('direction', $data ?? [], 'outbound');
@@ -509,6 +522,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         $this->setIfExists('min_order_value', $data ?? [], null);
         $this->setIfExists('max_order_value', $data ?? [], null);
         $this->setIfExists('conditions', $data ?? [], null);
+        $this->setIfExists('availability', $data ?? [], null);
         $this->setIfExists('generate_proforma_invoice', $data ?? [], false);
         $this->setIfExists('generate_commercial_invoice', $data ?? [], false);
         $this->setIfExists('generate_packing_list', $data ?? [], false);
@@ -567,6 +581,9 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
             $invalidProperties[] = "invalid value for 'name', the character length must be bigger than or equal to 1.";
         }
 
+        if ($this->container['internal_name'] === null && !$this->isNullableSetToNull('internal_name')) {
+            $invalidProperties[] = "'internal_name' is required";
+        }
         if ($this->container['description'] === null && !$this->isNullableSetToNull('description')) {
             $invalidProperties[] = "'description' is required";
         }
@@ -640,6 +657,13 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         if ($this->container['conditions'] === null) {
             $invalidProperties[] = "'conditions' can't be null";
         }
+        if ($this->container['availability'] === null) {
+            $invalidProperties[] = "'availability' can't be null";
+        }
+        if ((count($this->container['availability']) > 20)) {
+            $invalidProperties[] = "invalid value for 'availability', number of items must be less than or equal to 20.";
+        }
+
         if ($this->container['generate_proforma_invoice'] === null) {
             $invalidProperties[] = "'generate_proforma_invoice' can't be null";
         }
@@ -772,6 +796,40 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     }
 
     /**
+     * Gets internal_name
+     *
+     * @return string|null
+     */
+    public function getInternalName()
+    {
+        return $this->container['internal_name'];
+    }
+
+    /**
+     * Sets internal_name
+     *
+     * @param string|null $internal_name Your own label for the rule in lists and pickers. Checkout shows `name`, never this.
+     *
+     * @return self
+     */
+    public function setInternalName($internal_name)
+    {
+        if (is_null($internal_name)) {
+            array_push($this->openAPINullablesSetToNull, 'internal_name');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('internal_name', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['internal_name'] = $internal_name;
+
+        return $this;
+    }
+
+    /**
      * Gets description
      *
      * @return string|null
@@ -818,7 +876,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     /**
      * Sets translations
      *
-     * @param array<string,\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerTranslationsValue> $translations Checkout name and description per language
+     * @param array<string,\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerTranslationsValue> $translations Checkout name and description per language, keyed by ISO 639-1 language code
      *
      * @return self
      */
@@ -1250,7 +1308,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     /**
      * Sets conditions
      *
-     * @param \Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerConditionsInner[] $conditions Rule conditions (weight/price/quantity)
+     * @param \Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerConditionsInner[] $conditions Price tiers; the cheapest tier the cart meets prices the rate
      *
      * @return self
      */
@@ -1260,6 +1318,36 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
             throw new \InvalidArgumentException('non-nullable conditions cannot be null');
         }
         $this->container['conditions'] = $conditions;
+
+        return $this;
+    }
+
+    /**
+     * Gets availability
+     *
+     * @return \Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerAvailabilityInner[]
+     */
+    public function getAvailability()
+    {
+        return $this->container['availability'];
+    }
+
+    /**
+     * Sets availability
+     *
+     * @param \Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerAvailabilityInner[] $availability Conditions the cart must all meet for the rate to be offered, in addition to the weight and order value limits.
+     *
+     * @return self
+     */
+    public function setAvailability($availability)
+    {
+        if (is_null($availability)) {
+            throw new \InvalidArgumentException('non-nullable availability cannot be null');
+        }
+        if ((count($availability) > 20)) {
+            throw new \InvalidArgumentException('invalid value for $availability when calling ListShippingRules200ResponseDataInner., number of items must be less than or equal to 20.');
+        }
+        $this->container['availability'] = $availability;
 
         return $this;
     }
