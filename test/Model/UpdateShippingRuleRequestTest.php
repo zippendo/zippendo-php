@@ -252,6 +252,15 @@ class UpdateShippingRuleRequestTest extends TestCase
     }
 
     /**
+     * Test attribute "product_conditions"
+     */
+    public function testPropertyProductConditions()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "generate_proforma_invoice"
      */
     public function testPropertyGenerateProformaInvoice()

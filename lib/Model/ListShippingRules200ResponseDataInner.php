@@ -78,6 +78,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'max_order_value' => 'float',
         'conditions' => '\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerConditionsInner[]',
         'availability' => '\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerAvailabilityInner[]',
+        'product_conditions' => '\Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerProductConditionsInner[]',
         'generate_proforma_invoice' => 'bool',
         'generate_commercial_invoice' => 'bool',
         'generate_packing_list' => 'bool',
@@ -127,6 +128,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'max_order_value' => null,
         'conditions' => null,
         'availability' => null,
+        'product_conditions' => null,
         'generate_proforma_invoice' => null,
         'generate_commercial_invoice' => null,
         'generate_packing_list' => null,
@@ -174,6 +176,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'max_order_value' => true,
         'conditions' => false,
         'availability' => false,
+        'product_conditions' => false,
         'generate_proforma_invoice' => false,
         'generate_commercial_invoice' => false,
         'generate_packing_list' => false,
@@ -301,6 +304,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'max_order_value' => 'maxOrderValue',
         'conditions' => 'conditions',
         'availability' => 'availability',
+        'product_conditions' => 'productConditions',
         'generate_proforma_invoice' => 'generateProformaInvoice',
         'generate_commercial_invoice' => 'generateCommercialInvoice',
         'generate_packing_list' => 'generatePackingList',
@@ -348,6 +352,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'max_order_value' => 'setMaxOrderValue',
         'conditions' => 'setConditions',
         'availability' => 'setAvailability',
+        'product_conditions' => 'setProductConditions',
         'generate_proforma_invoice' => 'setGenerateProformaInvoice',
         'generate_commercial_invoice' => 'setGenerateCommercialInvoice',
         'generate_packing_list' => 'setGeneratePackingList',
@@ -395,6 +400,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         'max_order_value' => 'getMaxOrderValue',
         'conditions' => 'getConditions',
         'availability' => 'getAvailability',
+        'product_conditions' => 'getProductConditions',
         'generate_proforma_invoice' => 'getGenerateProformaInvoice',
         'generate_commercial_invoice' => 'getGenerateCommercialInvoice',
         'generate_packing_list' => 'getGeneratePackingList',
@@ -523,6 +529,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         $this->setIfExists('max_order_value', $data ?? [], null);
         $this->setIfExists('conditions', $data ?? [], null);
         $this->setIfExists('availability', $data ?? [], null);
+        $this->setIfExists('product_conditions', $data ?? [], null);
         $this->setIfExists('generate_proforma_invoice', $data ?? [], false);
         $this->setIfExists('generate_commercial_invoice', $data ?? [], false);
         $this->setIfExists('generate_packing_list', $data ?? [], false);
@@ -662,6 +669,13 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
         }
         if ((count($this->container['availability']) > 20)) {
             $invalidProperties[] = "invalid value for 'availability', number of items must be less than or equal to 20.";
+        }
+
+        if ($this->container['product_conditions'] === null) {
+            $invalidProperties[] = "'product_conditions' can't be null";
+        }
+        if ((count($this->container['product_conditions']) > 20)) {
+            $invalidProperties[] = "invalid value for 'product_conditions', number of items must be less than or equal to 20.";
         }
 
         if ($this->container['generate_proforma_invoice'] === null) {
@@ -1308,7 +1322,7 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
     /**
      * Sets conditions
      *
-     * @param \Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerConditionsInner[] $conditions Price tiers; the cheapest tier the cart meets prices the rate
+     * @param \Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerConditionsInner[] $conditions Price tiers; when no `productConditions` entry matches, the cheapest tier the cart meets prices the rate
      *
      * @return self
      */
@@ -1348,6 +1362,36 @@ class ListShippingRules200ResponseDataInner implements ModelInterface, ArrayAcce
             throw new \InvalidArgumentException('invalid value for $availability when calling ListShippingRules200ResponseDataInner., number of items must be less than or equal to 20.');
         }
         $this->container['availability'] = $availability;
+
+        return $this;
+    }
+
+    /**
+     * Gets product_conditions
+     *
+     * @return \Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerProductConditionsInner[]
+     */
+    public function getProductConditions()
+    {
+        return $this->container['product_conditions'];
+    }
+
+    /**
+     * Sets product_conditions
+     *
+     * @param \Zippendo\Sdk\Model\ListShippingRules200ResponseDataInnerProductConditionsInner[] $product_conditions Price tiers on the products in the cart: SKUs and item sizes. The first one the cart matches prices the rate, ahead of the `conditions` tiers; the rate is offered when a tier in either list matches.
+     *
+     * @return self
+     */
+    public function setProductConditions($product_conditions)
+    {
+        if (is_null($product_conditions)) {
+            throw new \InvalidArgumentException('non-nullable product_conditions cannot be null');
+        }
+        if ((count($product_conditions) > 20)) {
+            throw new \InvalidArgumentException('invalid value for $product_conditions when calling ListShippingRules200ResponseDataInner., number of items must be less than or equal to 20.');
+        }
+        $this->container['product_conditions'] = $product_conditions;
 
         return $this;
     }
