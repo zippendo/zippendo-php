@@ -126,6 +126,15 @@ class ListOrders200ResponseDataInnerTest extends TestCase
     }
 
     /**
+     * Test attribute "type"
+     */
+    public function testPropertyType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "brand_id"
      */
     public function testPropertyBrandId()

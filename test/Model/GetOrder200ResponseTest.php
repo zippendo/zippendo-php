@@ -180,6 +180,15 @@ class GetOrder200ResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "type"
+     */
+    public function testPropertyType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "shipping_rule_id"
      */
     public function testPropertyShippingRuleId()
@@ -255,6 +264,24 @@ class GetOrder200ResponseTest extends TestCase
      * Test attribute "shipping_rule"
      */
     public function testPropertyShippingRule()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "return_info"
+     */
+    public function testPropertyReturnInfo()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "return_orders"
+     */
+    public function testPropertyReturnOrders()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

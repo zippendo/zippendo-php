@@ -69,6 +69,7 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'total_amount' => 'float',
         'currency' => 'string',
         'status' => 'string',
+        'type' => 'string',
         'shipping_rule_id' => 'string',
         'notes' => 'string',
         'external_data' => 'array<string,mixed>',
@@ -78,6 +79,8 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'updated_at' => 'string',
         'order_channel' => '\Zippendo\Sdk\Model\ListOrders200ResponseDataInnerOrderChannel',
         'shipping_rule' => '\Zippendo\Sdk\Model\GetOrder200ResponseShippingRule',
+        'return_info' => '\Zippendo\Sdk\Model\GetOrder200ResponseReturnInfo',
+        'return_orders' => '\Zippendo\Sdk\Model\GetOrder200ResponseReturnOrdersInner[]',
         'shipments' => '\Zippendo\Sdk\Model\GetOrder200ResponseShipmentsInner[]'
     ];
 
@@ -100,6 +103,7 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'total_amount' => null,
         'currency' => null,
         'status' => null,
+        'type' => null,
         'shipping_rule_id' => null,
         'notes' => null,
         'external_data' => null,
@@ -109,6 +113,8 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'updated_at' => null,
         'order_channel' => null,
         'shipping_rule' => null,
+        'return_info' => null,
+        'return_orders' => null,
         'shipments' => null
     ];
 
@@ -129,6 +135,7 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'total_amount' => true,
         'currency' => true,
         'status' => false,
+        'type' => false,
         'shipping_rule_id' => true,
         'notes' => true,
         'external_data' => true,
@@ -138,6 +145,8 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'updated_at' => false,
         'order_channel' => false,
         'shipping_rule' => true,
+        'return_info' => true,
+        'return_orders' => false,
         'shipments' => false
     ];
 
@@ -238,6 +247,7 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'total_amount' => 'totalAmount',
         'currency' => 'currency',
         'status' => 'status',
+        'type' => 'type',
         'shipping_rule_id' => 'shippingRuleId',
         'notes' => 'notes',
         'external_data' => 'externalData',
@@ -247,6 +257,8 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'updated_at' => 'updatedAt',
         'order_channel' => 'orderChannel',
         'shipping_rule' => 'shippingRule',
+        'return_info' => 'returnInfo',
+        'return_orders' => 'returnOrders',
         'shipments' => 'shipments'
     ];
 
@@ -267,6 +279,7 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'total_amount' => 'setTotalAmount',
         'currency' => 'setCurrency',
         'status' => 'setStatus',
+        'type' => 'setType',
         'shipping_rule_id' => 'setShippingRuleId',
         'notes' => 'setNotes',
         'external_data' => 'setExternalData',
@@ -276,6 +289,8 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'updated_at' => 'setUpdatedAt',
         'order_channel' => 'setOrderChannel',
         'shipping_rule' => 'setShippingRule',
+        'return_info' => 'setReturnInfo',
+        'return_orders' => 'setReturnOrders',
         'shipments' => 'setShipments'
     ];
 
@@ -296,6 +311,7 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'total_amount' => 'getTotalAmount',
         'currency' => 'getCurrency',
         'status' => 'getStatus',
+        'type' => 'getType',
         'shipping_rule_id' => 'getShippingRuleId',
         'notes' => 'getNotes',
         'external_data' => 'getExternalData',
@@ -305,6 +321,8 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         'updated_at' => 'getUpdatedAt',
         'order_channel' => 'getOrderChannel',
         'shipping_rule' => 'getShippingRule',
+        'return_info' => 'getReturnInfo',
+        'return_orders' => 'getReturnOrders',
         'shipments' => 'getShipments'
     ];
 
@@ -355,6 +373,8 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
     public const STATUS_FULFILLED = 'fulfilled';
     public const STATUS_ERROR = 'error';
     public const STATUS_CANCELLED = 'cancelled';
+    public const TYPE_SALE = 'sale';
+    public const TYPE__RETURN = 'return';
 
     /**
      * Gets allowable values of the enum
@@ -370,6 +390,19 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
             self::STATUS_FULFILLED,
             self::STATUS_ERROR,
             self::STATUS_CANCELLED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTypeAllowableValues()
+    {
+        return [
+            self::TYPE_SALE,
+            self::TYPE__RETURN,
         ];
     }
 
@@ -399,6 +432,7 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('total_amount', $data ?? [], null);
         $this->setIfExists('currency', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('shipping_rule_id', $data ?? [], null);
         $this->setIfExists('notes', $data ?? [], null);
         $this->setIfExists('external_data', $data ?? [], null);
@@ -408,6 +442,8 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
         $this->setIfExists('updated_at', $data ?? [], null);
         $this->setIfExists('order_channel', $data ?? [], null);
         $this->setIfExists('shipping_rule', $data ?? [], null);
+        $this->setIfExists('return_info', $data ?? [], null);
+        $this->setIfExists('return_orders', $data ?? [], null);
         $this->setIfExists('shipments', $data ?? [], null);
     }
 
@@ -455,6 +491,15 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'status', must be one of '%s'",
                 $this->container['status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'type', must be one of '%s'",
+                $this->container['type'],
                 implode("', '", $allowedValues)
             );
         }
@@ -849,6 +894,43 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
     }
 
     /**
+     * Gets type
+     *
+     * @return string|null
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string|null $type Whether the order is a sale or a return of one.
+     *
+     * @return self
+     */
+    public function setType($type)
+    {
+        if (is_null($type)) {
+            throw new \InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!in_array($type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'type', must be one of '%s'",
+                    $type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['type'] = $type;
+
+        return $this;
+    }
+
+    /**
      * Gets shipping_rule_id
      *
      * @return string|null
@@ -1115,6 +1197,67 @@ class GetOrder200Response implements ModelInterface, ArrayAccess, \JsonSerializa
             }
         }
         $this->container['shipping_rule'] = $shipping_rule;
+
+        return $this;
+    }
+
+    /**
+     * Gets return_info
+     *
+     * @return \Zippendo\Sdk\Model\GetOrder200ResponseReturnInfo|null
+     */
+    public function getReturnInfo()
+    {
+        return $this->container['return_info'];
+    }
+
+    /**
+     * Sets return_info
+     *
+     * @param \Zippendo\Sdk\Model\GetOrder200ResponseReturnInfo|null $return_info return_info
+     *
+     * @return self
+     */
+    public function setReturnInfo($return_info)
+    {
+        if (is_null($return_info)) {
+            array_push($this->openAPINullablesSetToNull, 'return_info');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('return_info', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['return_info'] = $return_info;
+
+        return $this;
+    }
+
+    /**
+     * Gets return_orders
+     *
+     * @return \Zippendo\Sdk\Model\GetOrder200ResponseReturnOrdersInner[]|null
+     */
+    public function getReturnOrders()
+    {
+        return $this->container['return_orders'];
+    }
+
+    /**
+     * Sets return_orders
+     *
+     * @param \Zippendo\Sdk\Model\GetOrder200ResponseReturnOrdersInner[]|null $return_orders Return orders made from this sale.
+     *
+     * @return self
+     */
+    public function setReturnOrders($return_orders)
+    {
+        if (is_null($return_orders)) {
+            throw new \InvalidArgumentException('non-nullable return_orders cannot be null');
+        }
+        $this->container['return_orders'] = $return_orders;
 
         return $this;
     }

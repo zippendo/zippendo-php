@@ -63,6 +63,7 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
         'customer_name' => 'string',
         'customer_email' => 'string',
         'status' => 'string',
+        'type' => 'string',
         'brand_id' => 'string',
         'subtotal_amount' => 'float',
         'total_amount' => 'float',
@@ -89,6 +90,7 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
         'customer_name' => null,
         'customer_email' => null,
         'status' => null,
+        'type' => null,
         'brand_id' => null,
         'subtotal_amount' => null,
         'total_amount' => null,
@@ -113,6 +115,7 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
         'customer_name' => true,
         'customer_email' => true,
         'status' => false,
+        'type' => false,
         'brand_id' => true,
         'subtotal_amount' => true,
         'total_amount' => true,
@@ -217,6 +220,7 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
         'customer_name' => 'customerName',
         'customer_email' => 'customerEmail',
         'status' => 'status',
+        'type' => 'type',
         'brand_id' => 'brandId',
         'subtotal_amount' => 'subtotalAmount',
         'total_amount' => 'totalAmount',
@@ -241,6 +245,7 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
         'customer_name' => 'setCustomerName',
         'customer_email' => 'setCustomerEmail',
         'status' => 'setStatus',
+        'type' => 'setType',
         'brand_id' => 'setBrandId',
         'subtotal_amount' => 'setSubtotalAmount',
         'total_amount' => 'setTotalAmount',
@@ -265,6 +270,7 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
         'customer_name' => 'getCustomerName',
         'customer_email' => 'getCustomerEmail',
         'status' => 'getStatus',
+        'type' => 'getType',
         'brand_id' => 'getBrandId',
         'subtotal_amount' => 'getSubtotalAmount',
         'total_amount' => 'getTotalAmount',
@@ -325,6 +331,8 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
     public const STATUS_FULFILLED = 'fulfilled';
     public const STATUS_ERROR = 'error';
     public const STATUS_CANCELLED = 'cancelled';
+    public const TYPE_SALE = 'sale';
+    public const TYPE__RETURN = 'return';
     public const TRACKING_STATUS_CREATED = 'created';
     public const TRACKING_STATUS_AWAITING_PICKUP = 'awaiting_pickup';
     public const TRACKING_STATUS_PICKED_UP = 'picked_up';
@@ -349,6 +357,19 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
             self::STATUS_FULFILLED,
             self::STATUS_ERROR,
             self::STATUS_CANCELLED,
+        ];
+    }
+
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getTypeAllowableValues()
+    {
+        return [
+            self::TYPE_SALE,
+            self::TYPE__RETURN,
         ];
     }
 
@@ -392,6 +413,7 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
         $this->setIfExists('customer_name', $data ?? [], null);
         $this->setIfExists('customer_email', $data ?? [], null);
         $this->setIfExists('status', $data ?? [], null);
+        $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('brand_id', $data ?? [], null);
         $this->setIfExists('subtotal_amount', $data ?? [], null);
         $this->setIfExists('total_amount', $data ?? [], null);
@@ -446,6 +468,15 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
             $invalidProperties[] = sprintf(
                 "invalid value '%s' for 'status', must be one of '%s'",
                 $this->container['status'],
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!is_null($this->container['type']) && !in_array($this->container['type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value '%s' for 'type', must be one of '%s'",
+                $this->container['type'],
                 implode("', '", $allowedValues)
             );
         }
@@ -658,6 +689,43 @@ class ListOrders200ResponseDataInner implements ModelInterface, ArrayAccess, \Js
             );
         }
         $this->container['status'] = $status;
+
+        return $this;
+    }
+
+    /**
+     * Gets type
+     *
+     * @return string|null
+     */
+    public function getType()
+    {
+        return $this->container['type'];
+    }
+
+    /**
+     * Sets type
+     *
+     * @param string|null $type Whether the order is a sale or a return of one.
+     *
+     * @return self
+     */
+    public function setType($type)
+    {
+        if (is_null($type)) {
+            throw new \InvalidArgumentException('non-nullable type cannot be null');
+        }
+        $allowedValues = $this->getTypeAllowableValues();
+        if (!in_array($type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value '%s' for 'type', must be one of '%s'",
+                    $type,
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        $this->container['type'] = $type;
 
         return $this;
     }

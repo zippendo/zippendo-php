@@ -262,6 +262,12 @@ class CreateOrgWebhookRequest implements ModelInterface, ArrayAccess, \JsonSeria
     public const EVENTS_ORDER_UPDATED = 'order.updated';
     public const EVENTS_ORDER_CANCELLED = 'order.cancelled';
     public const EVENTS_TRACKING_UPDATED = 'tracking.updated';
+    public const EVENTS_RETURN_CREATED = 'return.created';
+    public const EVENTS_RETURN_APPROVED = 'return.approved';
+    public const EVENTS_RETURN_REJECTED = 'return.rejected';
+    public const EVENTS_RETURN_RECEIVED = 'return.received';
+    public const EVENTS_RETURN_REFUNDED = 'return.refunded';
+    public const EVENTS_RETURN_REFUND_DUE = 'return.refund_due';
 
     /**
      * Gets allowable values of the enum
@@ -280,6 +286,12 @@ class CreateOrgWebhookRequest implements ModelInterface, ArrayAccess, \JsonSeria
             self::EVENTS_ORDER_UPDATED,
             self::EVENTS_ORDER_CANCELLED,
             self::EVENTS_TRACKING_UPDATED,
+            self::EVENTS_RETURN_CREATED,
+            self::EVENTS_RETURN_APPROVED,
+            self::EVENTS_RETURN_REJECTED,
+            self::EVENTS_RETURN_RECEIVED,
+            self::EVENTS_RETURN_REFUNDED,
+            self::EVENTS_RETURN_REFUND_DUE,
         ];
     }
 

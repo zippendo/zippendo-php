@@ -180,6 +180,15 @@ class CreateOrder201ResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "type"
+     */
+    public function testPropertyType()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "shipping_rule_id"
      */
     public function testPropertyShippingRuleId()

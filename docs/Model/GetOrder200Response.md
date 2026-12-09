@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **total_amount** | **float** | Order grand total. | [optional]
 **currency** | **string** | ISO 4217 currency code. | [optional]
 **status** | **string** | Order fulfillment status derived from its shipments. |
+**type** | **string** | Whether the order is a sale or a return of one. | [optional]
 **shipping_rule_id** | **string** | ID of the applied shipping rule. | [optional]
 **notes** | **string** | Free-form internal notes. | [optional]
 **external_data** | **array<string,mixed>** | Raw platform-specific payload for reference. | [optional]
@@ -24,6 +25,8 @@ Name | Type | Description | Notes
 **updated_at** | **string** | Last update timestamp (ISO 8601). |
 **order_channel** | [**\Zippendo\Sdk\Model\ListOrders200ResponseDataInnerOrderChannel**](ListOrders200ResponseDataInnerOrderChannel.md) |  |
 **shipping_rule** | [**\Zippendo\Sdk\Model\GetOrder200ResponseShippingRule**](GetOrder200ResponseShippingRule.md) |  | [optional]
+**return_info** | [**\Zippendo\Sdk\Model\GetOrder200ResponseReturnInfo**](GetOrder200ResponseReturnInfo.md) |  | [optional]
+**return_orders** | [**\Zippendo\Sdk\Model\GetOrder200ResponseReturnOrdersInner[]**](GetOrder200ResponseReturnOrdersInner.md) | Return orders made from this sale. | [optional]
 **shipments** | [**\Zippendo\Sdk\Model\GetOrder200ResponseShipmentsInner[]**](GetOrder200ResponseShipmentsInner.md) |  |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)
