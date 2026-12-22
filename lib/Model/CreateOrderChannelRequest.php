@@ -434,7 +434,7 @@ class CreateOrderChannelRequest implements ModelInterface, ArrayAccess, \JsonSer
     /**
      * Sets type
      *
-     * @param string $type Type of the order channel. Platform channels (Shopify, WooCommerce) are created via their connect flows.
+     * @param string $type Type of the order channel. Platform channels (Shopify, WooCommerce, Magento) are created via their connect flows.
      *
      * @return self
      */

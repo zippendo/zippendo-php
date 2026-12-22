@@ -246,6 +246,7 @@ class ListOrders200ResponseDataInnerOrderChannel implements ModelInterface, Arra
     public const TYPE_WOOCOMMERCE = 'woocommerce';
     public const TYPE_MANUAL = 'manual';
     public const TYPE_CUSTOM = 'custom';
+    public const TYPE_MAGENTO = 'magento';
 
     /**
      * Gets allowable values of the enum
@@ -259,6 +260,7 @@ class ListOrders200ResponseDataInnerOrderChannel implements ModelInterface, Arra
             self::TYPE_WOOCOMMERCE,
             self::TYPE_MANUAL,
             self::TYPE_CUSTOM,
+            self::TYPE_MAGENTO,
         ];
     }
 

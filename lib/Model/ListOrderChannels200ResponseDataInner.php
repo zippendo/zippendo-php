@@ -317,6 +317,7 @@ class ListOrderChannels200ResponseDataInner implements ModelInterface, ArrayAcce
     public const TYPE_WOOCOMMERCE = 'woocommerce';
     public const TYPE_MANUAL = 'manual';
     public const TYPE_CUSTOM = 'custom';
+    public const TYPE_MAGENTO = 'magento';
     public const ROLE_ORDERS_AND_RATES = 'orders_and_rates';
     public const ROLE_RATES_ONLY = 'rates_only';
 
@@ -332,6 +333,7 @@ class ListOrderChannels200ResponseDataInner implements ModelInterface, ArrayAcce
             self::TYPE_WOOCOMMERCE,
             self::TYPE_MANUAL,
             self::TYPE_CUSTOM,
+            self::TYPE_MAGENTO,
         ];
     }
 

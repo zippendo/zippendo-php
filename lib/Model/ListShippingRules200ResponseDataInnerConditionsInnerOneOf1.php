@@ -485,7 +485,7 @@ class ListShippingRules200ResponseDataInnerConditionsInnerOneOf1 implements Mode
     /**
      * Sets price_type
      *
-     * @param string $price_type Whether to compare against subtotal (before discounts) or total (after discounts)
+     * @param string $price_type Which cart value the condition compares. `subtotal` is the sum of item price × quantity; `total` is the `totalPriceCents` sent to the shipping quote endpoint, or the subtotal when it is not sent. Checkout rates compare both against the order value the webshop sends.
      *
      * @return self
      */

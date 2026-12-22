@@ -435,7 +435,7 @@ class UpdateOrderChannelRequestSettings implements ModelInterface, ArrayAccess, 
     /**
      * Sets site_url
      *
-     * @param string|null $site_url WooCommerce store URL.
+     * @param string|null $site_url Store URL of a WooCommerce or Magento channel.
      *
      * @return self
      */
@@ -550,7 +550,7 @@ class UpdateOrderChannelRequestSettings implements ModelInterface, ArrayAccess, 
     /**
      * Sets auto_ship_on_create
      *
-     * @param bool|null $auto_ship_on_create Create a shipment automatically when an order arrives.
+     * @param bool|null $auto_ship_on_create Send the shipment to the carrier automatically when an incoming order matches a shipping rule.
      *
      * @return self
      */
